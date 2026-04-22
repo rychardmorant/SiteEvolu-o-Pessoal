@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SimplificSit — Autoevolução</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0d0d0d;
+        --surface: #161616;
+        --card: #1e1e1e;
+        --accent: #c8f060;
+        --accent2: #60d4f0;
+        --text: #f0ede6;
+        --muted: #888;
+        --border: #2a2a2a;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 300;
+        line-height: 1.7;
+        min-height: 100vh;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(13, 13, 13, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+      }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        letter-spacing: -0.02em;
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.8rem;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.82rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      /* ── HERO ── */
+      header {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 6rem 2rem 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 60% 50% at 50% 60%,
+            rgba(200, 240, 96, 0.07) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 40% 30% at 80% 20%,
+            rgba(96, 212, 240, 0.05) 0%,
+            transparent 60%
+          );
+        pointer-events: none;
+      }
+      .hero-label {
+        display: inline-block;
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.35rem 0.9rem;
+        border-radius: 2rem;
+        margin-bottom: 2rem;
+        animation: fadeUp 0.6s ease both;
+      }
+      h1 {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(2.8rem, 8vw, 6.5rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        max-width: 14ch;
+        animation: fadeUp 0.6s 0.1s ease both;
+      }
+      h1 span {
+        color: var(--accent);
+      }
+      .hero-sub {
+        max-width: 46ch;
+        color: var(--muted);
+        font-size: 1.05rem;
+        margin-top: 1.5rem;
+        animation: fadeUp 0.6s 0.2s ease both;
+      }
+      .cta-btn {
+        margin-top: 2.5rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: var(--accent);
+        color: #0d0d0d;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 500;
+        font-size: 0.9rem;
+        padding: 0.85rem 2rem;
+        border-radius: 2rem;
+        text-decoration: none;
+        letter-spacing: 0.01em;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        animation: fadeUp 0.6s 0.3s ease both;
+      }
+      .cta-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(200, 240, 96, 0.25);
+      }
+      .scroll-hint {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--muted);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        animation: fadeUp 0.6s 0.5s ease both;
+      }
+      .scroll-line {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(to bottom, var(--muted), transparent);
+        animation: scrollPulse 1.8s ease-in-out infinite;
+      }
+
+      /* ── QUOTE ── */
+      .quote-section {
+        background: var(--accent);
+        padding: 5rem 2rem;
+        text-align: center;
+      }
+      .quote-section blockquote {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+        font-weight: 700;
+        color: #0d0d0d;
+        max-width: 720px;
+        margin: 0 auto;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+      }
+      .quote-section cite {
+        display: block;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem;
+        color: rgba(13, 13, 13, 0.55);
+        margin-top: 1rem;
+        font-style: normal;
+      }
+
+      /* ── MAIN ── */
+      main {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 5rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 5rem;
+      }
+
+      section {
+        animation: fadeUp 0.5s ease both;
+      }
+
+      h2 {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+      }
+      h2::before {
+        content: "";
+        display: block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+      }
+      p + p {
+        margin-top: 1rem;
+      }
+
+      strong {
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      ul,
+      ol {
+        padding-left: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        margin-top: 1rem;
+      }
+      li {
+        color: var(--text);
+      }
+
+      /* ── CARD GRID ── */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.4rem;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .card:hover {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+      .card-icon {
+        font-size: 1.6rem;
+        margin-bottom: 0.6rem;
+      }
+      .card-title {
+        font-family: "Syne", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+      }
+      .card-desc {
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      /* ── 7-DAY TRACKER ── */
+      .tracker {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-top: 1.5rem;
+      }
+      .tracker-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .tracker-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+      }
+      .tracker-progress-label {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .progress-bar-wrap {
+        background: var(--border);
+        border-radius: 2rem;
+        height: 6px;
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+      }
+      .progress-bar-fill {
+        height: 100%;
+        background: var(--accent);
+        border-radius: 2rem;
+        transition: width 0.4s ease;
+        width: 0%;
+      }
+      .day-list {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .day-item {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+        user-select: none;
+      }
+      .day-item:hover {
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .day-item.done {
+        border-color: var(--accent);
+        background: rgba(200, 240, 96, 0.06);
+      }
+      .day-check {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid var(--muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+        font-size: 0.7rem;
+      }
+      .day-item.done .day-check {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #0d0d0d;
+      }
+      .day-label {
+        font-size: 0.9rem;
+      }
+      .day-tag {
+        margin-left: auto;
+        font-size: 0.7rem;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .day-item.done .day-tag {
+        color: var(--accent);
+      }
+      .tracker-reset {
+        margin-top: 1.2rem;
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.8rem;
+        padding: 0.5rem 1.2rem;
+        border-radius: 2rem;
+        cursor: pointer;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .tracker-reset:hover {
+        color: var(--text);
+        border-color: var(--muted);
+      }
+
+      /* ── QUIZ ── */
+      .quiz-wrap {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-top: 1.5rem;
+      }
+      .quiz-q {
+        font-family: "Syne", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        min-height: 1.5em;
+      }
+      .quiz-counter {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 1.2rem;
+        letter-spacing: 0.06em;
+      }
+      .quiz-options {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .quiz-opt {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.88rem;
+        text-align: left;
+        padding: 0.8rem 1.1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+      }
+      .quiz-opt:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: var(--muted);
+      }
+      .quiz-opt.correct {
+        border-color: var(--accent);
+        background: rgba(200, 240, 96, 0.08);
+        color: var(--accent);
+      }
+      .quiz-opt.wrong {
+        border-color: #f06060;
+        background: rgba(240, 96, 96, 0.08);
+        color: #f09090;
+      }
+      .quiz-feedback {
+        margin-top: 1rem;
+        font-size: 0.85rem;
+        min-height: 1.3em;
+        color: var(--muted);
+      }
+      .quiz-next {
+        margin-top: 1.2rem;
+        background: var(--accent);
+        color: #0d0d0d;
+        border: none;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 500;
+        font-size: 0.85rem;
+        padding: 0.65rem 1.5rem;
+        border-radius: 2rem;
+        cursor: pointer;
+        display: none;
+        transition: transform 0.2s;
+      }
+      .quiz-next:hover {
+        transform: translateY(-1px);
+      }
+      .quiz-result {
+        text-align: center;
+        padding: 1rem 0;
+      }
+      .quiz-score {
+        font-family: "Syne", sans-serif;
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--accent);
+      }
+      .quiz-result p {
+        color: var(--muted);
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+      }
+      .quiz-restart {
+        margin-top: 1.5rem;
+        background: var(--accent);
+        color: #0d0d0d;
+        border: none;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 500;
+        font-size: 0.85rem;
+        padding: 0.65rem 1.5rem;
+        border-radius: 2rem;
+        cursor: pointer;
+      }
+
+      /* ── MEMORY TIPS ── */
+      .tip-row {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: 1rem;
+        align-items: start;
+        padding: 1.1rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .tip-row:last-child {
+        border-bottom: none;
+      }
+      .tip-num {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.4rem;
+        color: var(--accent);
+        line-height: 1;
+      }
+      .tip-text {
+        font-size: 0.9rem;
+      }
+      .tip-text strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        border-top: 1px solid var(--border);
+        text-align: center;
+        padding: 2.5rem 2rem;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes scrollPulse {
+        0%,
+        100% {
+          opacity: 0.4;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 600px) {
+        .nav-links {
+          display: none;
+        }
+        main {
+          gap: 3.5rem;
+          padding: 3rem 1.2rem;
+        }
+        .tracker,
+        .quiz-wrap {
+          padding: 1.4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <span class="logo">SimplificSit</span>
+      <ul class="nav-links">
+        <li><a href="#mente">Mente</a></li>
+        <li><a href="#mindset">Mindset</a></li>
+        <li><a href="#passos">Passos</a></li>
+        <li><a href="#memoria">Memória</a></li>
+        <li><a href="#desafio">Desafio</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <div class="hero-bg"></div>
+      <div class="hero-label">🧠 Autoevolução Prática</div>
+      <h1>Evolua de <span>verdade.</span></h1>
+      <p class="hero-sub">
+        Aqui você vai entender como se tornar alguém que aprende mais rápido,
+        pensa melhor e age com consistência.
+      </p>
+      <a class="cta-btn" href="#mente">Começar agora ↓</a>
+      <div class="scroll-hint">
+        <span>Role para baixo</span>
+        <div class="scroll-line"></div>
+      </div>
+    </header>
+
+    <div class="quote-section">
+      <blockquote>
+        "Não é o mais forte que sobrevive, nem o mais inteligente — é o que
+        melhor se adapta à mudança."
+      </blockquote>
+      <cite>— Charles Darwin</cite>
+    </div>
+
+    <main>
+      <section id="mente">
+        <h2>Como a mente humana evolui?</h2>
+        <p>
+          A evolução acontece quando você se permite aprender, errar e melhorar
+          constantemente. O cérebro possui uma capacidade chamada
+          <strong>neuroplasticidade</strong>, que permite criar novas conexões a
+          partir de experiências.
+        </p>
+        <p>
+          Quando você repete ações positivas, elas viram hábitos. Quando sai da
+          zona de conforto, o cérebro é forçado a crescer. E quando você percebe
+          progresso, a dopamina reforça esse comportamento.
+        </p>
+        <p>
+          No fim, tudo depende da sua mentalidade: quem desenvolve um
+          <strong>mindset de crescimento</strong> evolui constantemente.
+        </p>
+        <div class="card-grid" style="margin-top: 2rem">
+          <div class="card">
+            <div class="card-icon">🔁</div>
+            <div class="card-title">Neuroplasticidade</div>
+            <div class="card-desc">
+              O cérebro se reconfigura com cada nova experiência e repetição.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <div class="card-title">Dopamina</div>
+            <div class="card-desc">
+              O progresso visível reforça comportamentos positivos naturalmente.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon">🚀</div>
+            <div class="card-title">Zona de Desconforto</div>
+            <div class="card-desc">
+              O crescimento real acontece fora do que já é familiar para você.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mindset">
+        <h2>Como pensam pessoas que evoluem?</h2>
+        <p>
+          Elas não esperam motivação. Elas agem mesmo sem vontade. Pensam a
+          longo prazo, assumem responsabilidade e aprendem com os erros.
+        </p>
+        <div class="card-grid" style="margin-top: 1.5rem">
+          <div class="card">
+            <div class="card-icon">🎯</div>
+            <div class="card-title">Ação antes da vontade</div>
+            <div class="card-desc">
+              A motivação vem depois de começar, não antes.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon">🧭</div>
+            <div class="card-title">Visão de longo prazo</div>
+            <div class="card-desc">
+              Decisões de hoje moldam quem você será em anos.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon">🪞</div>
+            <div class="card-title">Responsabilidade total</div>
+            <div class="card-desc">
+              Assumir os próprios erros é o primeiro passo para corrigi-los.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="passos">
+        <h2>Passos para evoluir</h2>
+        <ol>
+          <li>Mude seus hábitos.</li>
+          <li>Pense como pessoas evoluídas.</li>
+          <li>Crie disciplina.</li>
+          <li>Busque conhecimento todos os dias.</li>
+          <li>Mantenha constância.</li>
+        </ol>
+      </section>
+
+      <section id="memoria">
+        <h2>Como memorizar algo mais rápido</h2>
+        <p>
+          Para fixar qualquer conteúdo — como uma palavra em inglês — siga esses
+          passos com intenção:
+        </p>
+        <div style="margin-top: 1.5rem">
+          <div class="tip-row">
+            <div class="tip-num">01</div>
+            <div class="tip-text">
+              <strong>Foco total.</strong> Elimine distrações antes de começar.
+              O cérebro não aprende bem no modo multitarefa.
+            </div>
+          </div>
+          <div class="tip-row">
+            <div class="tip-num">02</div>
+            <div class="tip-text">
+              <strong>Entenda o significado.</strong> Decorar sem entender é
+              frágil. Compreender cria conexões mais profundas.
+            </div>
+          </div>
+          <div class="tip-row">
+            <div class="tip-num">03</div>
+            <div class="tip-text">
+              <strong>Crie uma imagem mental.</strong> Associe a palavra ou
+              conceito a uma cena vívida e absurda — o inusitado gruda.
+            </div>
+          </div>
+          <div class="tip-row">
+            <div class="tip-num">04</div>
+            <div class="tip-text">
+              <strong>Repita com espaçamento.</strong> Revisar após 10 min, 1h,
+              1 dia e 1 semana maximiza a retenção.
+            </div>
+          </div>
+          <div class="tip-row">
+            <div class="tip-num">05</div>
+            <div class="tip-text">
+              <strong>Durma bem.</strong> O sono consolida memórias. Estudar e
+              dormir em seguida é mais eficaz do que estudar mais.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="desafio">
+        <h2>Desafio de 7 dias</h2>
+        <p>Marque cada dia concluído e acompanhe seu progresso:</p>
+        <div class="tracker">
+          <div class="tracker-header">
+            <span class="tracker-title">Seu progresso</span>
+            <span class="tracker-progress-label" id="prog-label"
+              >0 de 7 concluídos</span
+            >
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="prog-bar"></div>
+          </div>
+          <ul class="day-list" id="day-list">
+            <li class="day-item" data-day="0">
+              <div class="day-check">✓</div>
+              <span class="day-label">Dia 1 — Acordar cedo</span>
+              <span class="day-tag">pendente</span>
+            </li>
+            <li class="day-item" data-day="1">
+              <div class="day-check">✓</div>
+              <span class="day-label">Dia 2 — 1 hora de estudo</span>
+              <span class="day-tag">pendente</span>
+            </li>
+            <li class="day-item" data-day="2">
+              <div class="day-check">✓</div>
+              <span class="day-label">Dia 3 — Sem distrações</span>
+              <span class="day-tag">pendente</span>
+            </li>
+            <li class="day-item" data-day="3">
+              <div class="day-check">✓</div>
+              <span class="day-label">Dia 4 — Exercício físico</span>
+              <span class="day-tag">pendente</span>
+            </li>
+            <li class="day-item" data-day="4">
+              <div class="day-check">✓</div>
+              <span class="day-label">Dia 5 — Aprender algo novo</span>
+              <span class="day-tag">pendente</span>
+            </li>
+            <li class="day-item" data-day="5">
+              <div class="day-check">✓</div>
+              <span class="day-label">Dia 6 — Revisão do aprendido</span>
+              <span class="day-tag">pendente</span>
+            </li>
+            <li class="day-item" data-day="6">
+              <div class="day-check">✓</div>
+              <span class="day-label">Dia 7 — Avaliação pessoal</span>
+              <span class="day-tag">pendente</span>
+            </li>
+          </ul>
+          <button class="tracker-reset" onclick="resetTracker()">
+            Reiniciar desafio
+          </button>
+        </div>
+      </section>
+
+      <section id="quiz">
+        <h2>Quiz — teste seu conhecimento</h2>
+        <p>Veja quanto você absorveu do conteúdo até aqui:</p>
+        <div class="quiz-wrap">
+          <div id="quiz-body">
+            <div class="quiz-counter" id="quiz-counter">Pergunta 1 de 5</div>
+            <div class="quiz-q" id="quiz-q"></div>
+            <div class="quiz-options" id="quiz-opts"></div>
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+            <button class="quiz-next" id="quiz-next" onclick="nextQuestion()">
+              Próxima →
+            </button>
+          </div>
+          <div class="quiz-result" id="quiz-result" style="display: none">
+            <div class="quiz-score" id="quiz-score"></div>
+            <p id="quiz-result-msg"></p>
+            <button class="quiz-restart" onclick="restartQuiz()">
+              Refazer quiz
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>SimplificSit · Feito para quem quer crescer de verdade.</p>
+    </footer>
+
+    <script>
+      /* ── TRACKER ── */
+      const days = Array.from(document.querySelectorAll(".day-item"));
+      let done = new Set(JSON.parse(localStorage.getItem("ss_days") || "[]"));
+
+      function renderTracker() {
+        days.forEach((el, i) => {
+          const tag = el.querySelector(".day-tag");
+          if (done.has(i)) {
+            el.classList.add("done");
+            tag.textContent = "Concluído ✓";
+          } else {
+            el.classList.remove("done");
+            tag.textContent = "pendente";
+          }
+        });
+        const n = done.size;
+        document.getElementById("prog-label").textContent =
+          `${n} de 7 concluídos`;
+        document.getElementById("prog-bar").style.width = `${(n / 7) * 100}%`;
+        localStorage.setItem("ss_days", JSON.stringify([...done]));
+      }
+
+      days.forEach((el, i) => {
+        el.addEventListener("click", () => {
+          if (done.has(i)) done.delete(i);
+          else done.add(i);
+          renderTracker();
+        });
+      });
+
+      function resetTracker() {
+        done.clear();
+        renderTracker();
+      }
+
+      renderTracker();
+
+      /* ── QUIZ ── */
+      const questions = [
+        {
+          q: "O que é neuroplasticidade?",
+          opts: [
+            "A capacidade do cérebro de criar novas conexões com a experiência",
+            "Um tipo de vitamina que melhora a memória",
+            "A velocidade com que o cérebro processa informações",
+            "Um hormônio liberado durante o sono",
+          ],
+          correct: 0,
+          feedback:
+            "Correto! Neuroplasticidade é justamente essa capacidade de adaptação do cérebro.",
+        },
+        {
+          q: "Qual hormônio reforça comportamentos positivos quando sentimos progresso?",
+          opts: ["Cortisol", "Adrenalina", "Dopamina", "Serotonina"],
+          correct: 2,
+          feedback:
+            "Isso! A dopamina é o neurotransmissor do reforço e da motivação.",
+        },
+        {
+          q: "Qual é a atitude central de pessoas que evoluem constantemente?",
+          opts: [
+            "Esperar a motivação antes de agir",
+            "Agir mesmo sem vontade e assumir responsabilidade",
+            "Focar apenas em resultados rápidos",
+            "Evitar erros a todo custo",
+          ],
+          correct: 1,
+          feedback: "Exatamente! Elas agem primeiro — a motivação vem depois.",
+        },
+        {
+          q: "Por que o sono é importante para a memória?",
+          opts: [
+            "Porque relaxa os músculos dos olhos",
+            "Porque libera adrenalina no sistema nervoso",
+            "Porque o cérebro consolida as memórias durante o sono",
+            "Porque aumenta a produção de neurônios novos",
+          ],
+          correct: 2,
+          feedback:
+            "Correto! O sono é o momento em que o cérebro processa e fixa o que foi aprendido.",
+        },
+        {
+          q: "Qual técnica potencializa a memorização de palavras novas?",
+          opts: [
+            "Ler a palavra uma única vez com muita concentração",
+            "Associar a palavra a uma imagem vívida e revisar com espaçamento",
+            "Escrever a palavra 100 vezes seguidas",
+            "Ouvir a palavra enquanto dorme",
+          ],
+          correct: 1,
+          feedback:
+            "Perfeito! Imagem + revisão espaçada é uma das combinações mais eficazes que existem.",
+        },
+      ];
+
+      let qi = 0,
+        score = 0,
+        answered = false;
+
+      function renderQuestion() {
+        const q = questions[qi];
+        document.getElementById("quiz-counter").textContent =
+          `Pergunta ${qi + 1} de ${questions.length}`;
+        document.getElementById("quiz-q").textContent = q.q;
+        document.getElementById("quiz-feedback").textContent = "";
+        document.getElementById("quiz-next").style.display = "none";
+        answered = false;
+
+        const container = document.getElementById("quiz-opts");
+        container.innerHTML = "";
+        q.opts.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.className = "quiz-opt";
+          btn.textContent = opt;
+          btn.onclick = () => selectAnswer(i);
+          container.appendChild(btn);
+        });
+      }
+
+      function selectAnswer(i) {
+        if (answered) return;
+        answered = true;
+        const q = questions[qi];
+        const btns = document.querySelectorAll(".quiz-opt");
+        btns.forEach((b) => (b.disabled = true));
+        btns[i].classList.add(i === q.correct ? "correct" : "wrong");
+        if (i !== q.correct) btns[q.correct].classList.add("correct");
+        if (i === q.correct) score++;
+        document.getElementById("quiz-feedback").textContent = q.feedback;
+        document.getElementById("quiz-next").style.display = "inline-block";
+        document.getElementById("quiz-next").textContent =
+          qi < questions.length - 1 ? "Próxima →" : "Ver resultado";
+      }
+
+      function nextQuestion() {
+        qi++;
+        if (qi < questions.length) {
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }
+
+      function showResult() {
+        document.getElementById("quiz-body").style.display = "none";
+        const res = document.getElementById("quiz-result");
+        res.style.display = "block";
+        document.getElementById("quiz-score").textContent =
+          `${score}/${questions.length}`;
+        const msgs = [
+          "Continue estudando — cada tentativa é aprendizado!",
+          "Bom começo! Releia o conteúdo e tente novamente.",
+          "Quase lá! Você está no caminho certo.",
+          "Muito bem! Você absorveu boa parte do conteúdo.",
+          "Excelente! Você dominou o conteúdo. 🎉",
+        ];
+        document.getElementById("quiz-result-msg").textContent =
+          msgs[score] || msgs[4];
+      }
+
+      function restartQuiz() {
+        qi = 0;
+        score = 0;
+        document.getElementById("quiz-body").style.display = "block";
+        document.getElementById("quiz-result").style.display = "none";
+        renderQuestion();
+      }
+
+      renderQuestion();
+    </script>
+  </body>
+</html>
